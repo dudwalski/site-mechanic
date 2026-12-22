@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: language-patterns-pl
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Polska strona z formułowym językiem: zgrupowane ustalenie językowe z cytatami, pozostałości po czacie („Oto propozycja tekstu”, gwiazdki Markdown) jako potwierdzona wada, konkretny akapit „Jak pracujemy” zachowany, półpauzy niezgłoszone, żadnego orzekania o autorstwie.

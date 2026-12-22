@@ -53,6 +53,8 @@ One question with options, e.g. a) Fixes + Removals + Polish (recommended), b) F
 
 ## U5. Verifying each change
 
+Write down the pass condition **before** changing anything and don't soften it afterwards. Keep a change only if the condition is met.
+
 - **The tool that found it:** Impeccable (rule gone), `axe-browser.mjs`/`axe-scan.mjs` (violation gone), retire/npm audit (vulnerability gone), purgecss/knip (no references to removed code).
 - **No regressions:** the same tools show no new findings in changed files.
 - **Wiring kept:** `npx --yes impeccable@<version> detect --kept <files.html>` (rebuild first if there is a build). Exit 0 = nothing lost; 1 = element missing ("MISSING" list – revert or justify in the log if removal was the goal, e.g. a redundant link); 2 = no snapshot for the file. Covers `.html` only, not source components (`.astro`, `.jsx`, `.vue`).
@@ -62,7 +64,7 @@ One question with options, e.g. a) Fixes + Removals + Polish (recommended), b) F
 
 ## U6. Re-audit and diff report
 
-After all changes, audit the same pages and layers with the same tool versions:
+After all changes, audit the same pages and layers with the same tool versions. Then one cold read of the result as a first-time visitor (`design-craft.md`, D1 swap test and D2): is anything the visitor needs missing or worse than before? Checks catch defects, not gaps.
 
 ```md
 ## Diff report
@@ -81,10 +83,10 @@ After all changes, audit the same pages and layers with the same tool versions:
 
 Propose only if (a) the user asks for maximum improvement, a new look or a refresh, or (b) the main slop cluster is caused by the whole visual layer and can't be removed without a replacement. Then:
 
-1. **Brand file first.** None → propose creating `DESIGN.md` (`assets/DESIGN-template.md`); all Direction decisions go there and code uses them via tokens.
-2. **Ground it in the subject:** product, audience, main task, things specific to the industry (materials, vocabulary, imagery). If a `frontend-design` skill is available in the session, read it first.
-3. **Max 3 directions with a recommendation.** Each: palette of 4–6 named hex colours with roles, typefaces and roles, layout concept (1–2 sentences), one memorable element; everything else calm.
-4. **Reference principles, not looks.** Justify each direction with A5 principles (`A-visual.md`), e.g. "one accent, navigation quieter than content". Never "in the style of" a brand. Brand sources for the principles are below.
+1. **Brand book first** (`brand.md`). None → propose drafting `DESIGN.md` (BR4); all Direction decisions go there and code uses them via tokens.
+2. **Ground it in the subject** with the five lines of D1 (`design-craft.md`): product, audience, main task, things specific to the industry (materials, vocabulary, imagery). If a `frontend-design` skill is available in the session, read it first.
+3. **Max 3 directions with a recommendation.** They differ in at least two of: hierarchy, density, composition, imagery, navigation – a colour swap is not a direction. Each: palette of 4–6 named hex colours with roles, typefaces and roles, layout concept (1–2 sentences), one memorable element; everything else calm.
+4. **References as evidence.** With web access look at 3+ real sites from the same industry per key section; a structure most of them share is a convention worth keeping. Take structure and behaviour, never the look, and list links with what you took. **Reference principles, not looks.** Justify each direction with A5 principles (`A-visual.md`), e.g. "one accent, navigation quieter than content". Never "in the style of" a brand. Brand sources for the principles are below.
 5. **Plan critique.** Before showing it: would a similar request for a different product produce the same plan? If yes, it's a default – fix it and say what you changed. If it follows from this product, say so.
 6. **Slop-for-slop test.** Check each direction against the A2 clusters. Swapping a purple gradient for cream + serif + terracotta/sage trades one default for another – reject unless the brand calls for it.
 7. **Typeface conditions:** web-use licence (e.g. OFL); needed diacritics (Polish: `latin-ext`); max 2 families and only used weights; WOFF2; `font-display`.

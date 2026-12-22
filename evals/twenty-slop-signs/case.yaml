@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: twenty-slop-signs
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Strona zawiera wszystkie 20 sygnałów z listy właściciela skilla. Raport łączy je w klastry i jedno ustalenie na przyczynę, mieści się w limicie 12, a informacje prawdziwe dla produktu (stawki za słowo, waluty, przypomnienie po 3 dniach) zachowuje.

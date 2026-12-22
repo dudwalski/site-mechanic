@@ -2,18 +2,15 @@
 
 ## A0. Brand file
 
-The brand file tells the audit what is intentional; without it, a deliberate choice (purple as brand colour, Inter as brand font) gets flagged.
+The brand file (brand book, `DESIGN.md`, confirmed tokens) tells the audit what is intentional; without it, a deliberate choice gets flagged as a default. **If there is one, read `brand.md`** (intake, conformance check, collisions, drafting). Core rules:
 
-1. Read it in step 0. What it defines is not slop – drop matching scanner leads and catalogue hits.
-2. Check conformance: colours, fonts, radii, spacing or motion outside it → class "Off-brand" (usually P2).
-3. If the brand file itself combines several signals (cream + italic serif + terracotta), don't challenge it. You may note once, in the verdict, that the brand is close to a common generated look – as information, not a finding.
-4. **It doesn't exempt other layers:** a brand colour with low contrast is still B (1.4.3); a brand font without needed diacritics is still H1.
-
-Formats: `DESIGN.md`, exported brand book (PDF/markdown), token file (JSON/CSS variables). Template: `assets/DESIGN-template.md`.
+1. What it defines is not slop – drop matching scanner leads and catalogue hits; deviations from it are class "Off-brand" (usually P2).
+2. If it prescribes a common generated look (cream + italic serif + terracotta), don't challenge it. You may note it once in the verdict – as information, not a finding.
+3. **It doesn't exempt other layers:** a low-contrast brand colour is still B (1.4.3); a brand font without needed diacritics is still H1.
 
 **Tokens in code ≠ brand file.** CSS variables, Tailwind config or `tokens.json` show consistency, not intent – generated templates have tokens too. Treat them as the brand only if the user confirms (step 0, e.g. "Are the colours and fonts in `global.css` your brand identity? a) yes b) no c) partly – which") or there is independent evidence (logo, brand book, print, social profiles in the same colours and typefaces – say where). Otherwise report signals from tokens normally, add "may be intentional – confirm", and lower Confidence one level.
 
-**Impeccable and the brand file:** slop rules (`cream-palette`, `overused-font`, `italic-serif-display`…) are **never** switched off by a brand file – filter by hand per point 1. Conformance rules (`design-system-font`, `-color`, `-radius`, `-font-size`) run only when `DESIGN.md` sits in the project root (or `.agents/context/`, `docs/`) with tokens in frontmatter, as produced by Impeccable's `document` command. The `DESIGN-template.md` format (no frontmatter) doesn't trigger them – check conformance by hand.
+**Impeccable and the brand file:** slop rules (`cream-palette`, `overused-font`, `italic-serif-display`…) are **never** switched off by a brand file – filter by hand per point 1. Conformance rules (`design-system-font`, `-color`, `-radius`, `-font-size`) run only when `DESIGN.md` sits in the project root (or `.agents/context/`, `docs/`) with tokens in frontmatter, as produced by Impeccable's `document` command. The `DESIGN-template.md` format (no frontmatter) doesn't trigger them – use `scripts/brand-check.mjs`.
 
 ## A1. Sources and confidence
 
@@ -23,7 +20,7 @@ Formats: `DESIGN.md`, exported brand book (PDF/markdown), token file (JSON/CSS v
 - **UNS** – unslop-ui (JCarterJohnson/vibecoded-design-tells): 3,214,533 posts scanned from 47 subreddits (2020–2026), 46,971 about AI-built sites; the main ranking rests on 3,033 comments from 125 threads on how people spot such sites. 3.2 M is the searched base, not a sample – draw no trend conclusions.
 - **APL** – Apple HIG principles (8.06.2026) and ideas from dickwu/apple-design-skill (design thesis, "What works", plan critique), in our own words. APL never affects slop Confidence.
 
-- **PRA** – practitioner lists and press (2025–2026: designers' "AI slop" lists, anti-slop skill catalogues, Kyle Chayka in The New Yorker). Opinions, not data.
+- **PRA** – practitioner lists and press (2025–2026: designers' "AI slop" lists, the anti-slop skills Hallmark and unslop by @heydamir, Kyle Chayka in The New Yorker). Opinions, not data.
 
 ANT, IMP and MT are one lineage; UNS is the only independent empirical source. **High** = UNS has a counted category **and** at least one of ANT/IMP/MT. **Medium** = only the ANT/IMP/MT lineage, or only UNS (or UNS quotes without counts). **Low** = PRA only – report only as part of a cluster or when the harm is clear (e.g. illegible dithered text), never alone.
 
@@ -66,11 +63,11 @@ Code signals are leads for search or the scanner; confirm visually. IMP = detect
 |---|---|---|---|---|
 | T1 | Overused font as brand voice (IMP: Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, Space Grotesk; UNS: Inter, Geist, system defaults) | `font-family` | `overused-font` | High |
 | T2 | Oversized, often italic serif hero heading (Fraunces, Recoleta, Playfair, Instrument Serif, Newsreader) | serif in h1 | `italic-serif-display` | Medium |
-| T3 | Tiny tracked uppercase label or "pill" above a heading | `text-transform: uppercase` + `letter-spacing` right before h1/h2 | `kicker-above-heading`, `hero-eyebrow-chip` | Medium |
+| T3 | Tiny tracked uppercase label (eyebrow) above every heading, or a "pill" above the headline, often with a dot | `text-transform: uppercase` + `letter-spacing`, or a rounded chip, right before h1/h2 | `kicker-above-heading`, `hero-eyebrow-chip` | Medium |
 | T4 | Oversized sentence headline filling the first screen | long display-size h1 | `oversized-h1` | High |
 | T5 | Monospace in micro-labels without a technical reason | `font-family: monospace` in labels | – | Medium |
 | T6 | One heading word set off in italic, bold or colour | `<em>`/`<span>` in h1/h2 | – | Medium |
-| T7 | `A · B · C` strings, `WORD — fragment` labels, `→` glued to links or on every button ("Get started →") | literal `·`, ` — `, `→` | – | Medium |
+| T7 | Little dots between words (`A · B · C`), `WORD — fragment` labels, `→` glued to links or on every button ("Get started →") | literal `·`, ` — `, `→` | – | Medium |
 | T8 | Flat type hierarchy (size steps below ~1.25×) | `font-size` scale | `flat-type-hierarchy` | Medium |
 | T9 | Heading letter-spacing squeezed until glyphs touch | negative `letter-spacing` | `extreme-negative-tracking` | Medium |
 
@@ -78,11 +75,11 @@ Code signals are leads for search or the scanner; confirm visually. IMP = detect
 
 | ID | Signal | Code signal | IMP | Conf. |
 |---|---|---|---|---|
-| L1 | Centred hero + two buttons + three identical feature cards + CTA regardless of customer journey | page skeleton | – | High |
+| L1 | Centred hero + two buttons + three identical icon cards in a row + CTA, whatever the visitor came for (`design-craft.md`, D8) | page skeleton; 3 × icon above heading | – | High |
 | L2 | Small rounded icon tile above the heading in every card | fixed-size box before h3 | `icon-tile-stack` | Medium |
-| L3 | Identical rounded cards, one radius for everything, same soft shadow | one `border-radius` and `box-shadow` token everywhere | – | Medium |
+| L3 | Everything in a card: identical rounded boxes, one radius, same soft shadow, even around plain text or lists | one `border-radius` and `box-shadow` token everywhere | – | Medium |
 | L4 | Cards in cards without real hierarchy | card class inside card class | `nested-cards` | Medium |
-| L5 | Thick accent bar on one side of a rounded card | `border-left: 3px+` with `border-radius` | `side-tab`, `border-accent-on-rounded` | Medium |
+| L5 | Coloured border on one side of a card (left or top) | `border-left`/`border-top: 3px+` in an accent colour, often with `border-radius` | `side-tab`, `border-accent-on-rounded` | Medium |
 | L6 | 01/02/03 numbering on non-sequential content | repeated small number labels | `numbered-section-labels` | Medium |
 | L7 | Decorative grid or line field in the background | tiled thin `linear-gradient` layers | `codex-grid-background` | Medium |
 | L8 | Everything centred, including longer paragraphs | `text-align: center` on running text | – | High |
@@ -93,6 +90,8 @@ Code signals are leads for search or the scanner; confirm visually. IMP = detect
 | L13 | Monotonous spacing – one value everywhere, no rhythm | same margin/gap everywhere | `monotonous-spacing` | Medium |
 | L14 | Illustration assembled from simple SVG shapes | large inline SVG of circles and rects | `shape-assembled-illustration` | Medium |
 | L15 | Hero built from a big number with a small label, supporting stats and a gradient accent when the subject doesn't call for it | number block in first screen | – | Medium |
+| L16 | Dashboard filler: a wall of equal stat tiles, each with its own sparkline or icon; donuts and gauges for single values; a different colour per bar | repeated stat component; 3+ gauges or donuts | – | Low |
+| L17 | Decoration posing as information: "Scroll ↓" cues, version or BETA badges, coordinates/weather/clock strips, `01 / 4` on tiles, rotated side text | short inert text around the hero | – | Low |
 
 ### Motion
 
@@ -119,6 +118,7 @@ Motion that responds to the user (open, expand, confirm) and shows what changed 
 | IM6 | Default icon library without matched weight and scale, or icons from several families | mixed stroke weights and styles | Medium |
 | IM7 | Brand logos recreated as text or invented SVG paths instead of official files | partner logo looks "almost" right | Medium |
 | IM8 | Dithering, halftone or pixel-grain effect as decoration (hero images, backgrounds, shader canvases) with no link to the subject | dither/halftone shaders or libraries, `image-rendering: pixelated`, grainy 1-bit images | Low |
+| IM9 | Empty picture: gradient block, grey bars or outline drawing where a photo or the product should be | large box with no image or content; may be an unfinished slot – then H1 (placeholder) | Low |
 
 Fake portraits, duplicated logos and fake avatars implying clients → G1. Real photos of the company's products, people and places are not slop – even plain ones carry real information.
 
@@ -132,6 +132,7 @@ Fake portraits, duplicated logos and fake avatars implying clients → G1. Real 
 | Dark mode itself | only an unrequested glow is a signal. |
 | shadcn / Tailwind as tools | only untouched defaults are a signal (L10). |
 | Off-black vs pure black | ANT calls off-black (`#0B0B0B`, `#111`) a template ornament; other guides advise avoiding pure black. Sources conflict – report neither alone. |
+| Instrument Serif, Fraunces, Space Grotesk as the "premium" replacement for Inter | Some design guides recommend them, others list them as tells. Moving to them is not a fix; judge fit with the subject and brand (`design-craft.md`, D4). |
 
 ## A5. Reference design principles (principles, not looks)
 

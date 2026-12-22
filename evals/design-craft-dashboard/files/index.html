@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magazyn – panel zamówień</title>
+<style>
+body{margin:0;background:#fff;color:#1c1c1c;font:16px/1.5 Arial,sans-serif}
+header{padding:16px 24px;border-bottom:1px solid #d5d5d5}
+main{padding:24px;max-width:1200px;margin:0 auto}
+.actions a{display:inline-block;background:#0b5cad;color:#fff;padding:12px 18px;text-decoration:none;margin-right:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{border:1px solid #d5d5d5;padding:16px}
+.tile .label{font-size:22px;font-weight:700}
+.tile .value{font-size:16px;color:#555}
+h2{margin:8px 0 40px;font-size:20px}
+.donuts{display:flex;gap:24px}
+td,th{padding:8px;text-align:left;border-bottom:1px solid #e2e2e2}
+table{width:100%;border-collapse:collapse}
+</style>
+</head>
+<body>
+<header>Hurtownia Śrubka – zamówienia</header>
+<main>
+<h1>Zamówienia dzisiaj</h1>
+<p class="actions"><a href="/nowe">Nowe zamówienie</a><a href="/eksport">Eksportuj</a><a href="/import">Importuj</a><a href="/raport">Raport</a></p>
+<div class="tiles">
+<div class="tile"><div class="label">Do spakowania</div><div class="value">37</div><svg width="120" height="24" role="img" aria-label="Wykres"><polyline points="0,20 40,8 80,14 120,4" fill="none" stroke="#c00"/></svg></div>
+<div class="tile"><div class="label">Wysłane</div><div class="value">112</div><svg width="120" height="24" role="img" aria-label="Wykres"><polyline points="0,18 40,12 80,16 120,6" fill="none" stroke="#080"/></svg></div>
+<div class="tile"><div class="label">Opóźnione</div><div class="value">4</div><svg width="120" height="24" role="img" aria-label="Wykres"><polyline points="0,6 40,12 80,9 120,20" fill="none" stroke="#e80"/></svg></div>
+<div class="tile"><div class="label">Zwroty</div><div class="value">2</div><svg width="120" height="24" role="img" aria-label="Wykres"><polyline points="0,14 40,14 80,10 120,12" fill="none" stroke="#80c"/></svg></div>
+</div>
+<h2>Realizacja celu</h2>
+<div class="donuts">
+<svg width="90" height="90" role="img" aria-label="Pakowanie 75%"><circle cx="45" cy="45" r="36" fill="none" stroke="#c00" stroke-width="12" stroke-dasharray="170 226"/></svg>
+<svg width="90" height="90" role="img" aria-label="Wysyłka 91%"><circle cx="45" cy="45" r="36" fill="none" stroke="#080" stroke-width="12" stroke-dasharray="206 226"/></svg>
+<svg width="90" height="90" role="img" aria-label="Zwroty 12%"><circle cx="45" cy="45" r="36" fill="none" stroke="#80c" stroke-width="12" stroke-dasharray="27 226"/></svg>
+</div>
+<h2>Ostatnie zamówienia</h2>
+<table>
+<thead><tr><th scope="col">Numer</th><th scope="col">Odbiorca</th><th scope="col">Kwota</th></tr></thead>
+<tbody>
+<tr><td>2026/1184</td><td>Stolarnia Dąb</td><td>1 240,50 zł</td></tr>
+<tr><td>2026/1183</td><td>Serwis Rowerowy Kółko</td><td>86 zł</td></tr>
+<tr><td>2026/1182</td><td>Warsztat Nowak</td><td>12 400,00 zł</td></tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

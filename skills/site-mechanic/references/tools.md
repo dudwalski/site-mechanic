@@ -27,7 +27,8 @@ No way to resize the window or capture device-mode screenshots → ask for phone
 | Layer | Tool (baseline) | Needs | Status |
 |---|---|---|---|
 | A (+B, G, H, K) | `impeccable@4.10.0 detect` | Node | tested on files/dirs; URL scan (`--viewport`) untested |
-| A, G | `scripts/slop-sweep.mjs` | Node | tested on test pages (26.11.2026) |
+| A, G | `scripts/slop-sweep.mjs` | Node | tested on test pages (22.12.2026) |
+| A (brand) | `scripts/brand-check.mjs` | Node | tested on test pages (22.12.2026) |
 | Improve | `impeccable detect --before` / `--kept` (wiring check, `.html` only) | Node | tested |
 | B | `axe-core@4.14.1` + `playwright-core@1.65.1` via `scripts/axe-browser.mjs` | Node 20+, Chrome | tested |
 | B | `axe-core@4.14.1` + `jsdom@31.0.1` via `scripts/axe-scan.mjs` (static) | Node 22.22.2+ | tested; contrast returns "incomplete" |
@@ -73,7 +74,15 @@ npx --yes impeccable@4.10.0 detect --list-rules --json   # rule catalogue (62: 3
 ```bash
 node <skill-path>/scripts/slop-sweep.mjs <file|dir> [--max 3] [--json]
 ```
-Regex search for the code signals of catalogues A and G (incl. Polish buzzwords); skips `node_modules`, `.git`, minified files. Output per signal: count, files, first locations. Leads only – confirm visually, filter what the brand file allows, look for clusters. Complements Impeccable (covers signals Impeccable has no rule for, e.g. T6, T7, L11, IM8, G1 template proof).
+Regex search for the code signals of catalogues A and G (incl. Polish wording, `GL-…` = `G-language.md`); skips `node_modules`, `.git`, minified files. Output per signal: count, files, first locations. Leads only – confirm visually, filter what the brand file allows, look for clusters. Complements Impeccable (covers signals Impeccable has no rule for, e.g. T6, T7, L11, IM8, G1 template proof).
+
+### Brand check (no dependencies)
+
+```bash
+node <skill-path>/scripts/brand-check.mjs <brand-file.md|json|css> <file|dir> [--json]
+node <skill-path>/scripts/brand-check.mjs --extract <file|dir> [--json]
+```
+Colours: matching, near-duplicates, off-palette, neutrals, listed as forbidden. Fonts: named in the brand file, loaded or not. Contrast of brand pairs ≥3:1. Reads hex, rgb, hsl, oklch; framework palette classes are only counted. PDF books must first be written down as text (`brand.md`, BR3). A line or heading with "avoid/never/nie używamy/zakaz" marks its colours as forbidden, unless allowed elsewhere in the file.
 
 ### axe in a real browser (preferred)
 

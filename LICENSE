@@ -79,3 +79,32 @@ SOFTWARE.
 The MIT license above applies to the CODE in this repository. It does not
 apply to the harvested Reddit text in the data files. See DATA_NOTE.md in the source repository.
 
+
+---
+
+### Design craft, visual catalogue and brand workflow (ideas selected, rewritten and shortened)
+
+The MIT license text above also applies to material from:
+
+- wondelai/skills – Copyright (c) 2025 Wondel.ai sp. z o.o.
+- Nutlope/hallmark – Copyright (c) 2026 Hallmark contributors
+- meta/astryx – Copyright (c) 2026 Meta Platforms, Inc.
+- lucasmarkes/hairline – Copyright (c) 2026 Lucas Marques
+
+21st-dev/magic-mcp – ISC License, Copyright (c) 2026 21st.dev
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+**unslop** by Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Parts of `references/design-craft.md` (D1, D4, D6) are adapted from it: shortened, reworded and changed into audit checks. No endorsement implied.
+
+Wikipedia, "Signs of AI writing" (CC BY-SA 4.0), is a source of observations for `references/G-language.md`; no text was copied.

@@ -6,7 +6,7 @@
 It finds real problems across 11 layers and ends every report with a prompt you paste into the chat or tool that builds the site.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-3.2-informational)
+![Version](https://img.shields.io/badge/version-3.3-informational)
 ![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-8A2BE2)
 ![Reports](https://img.shields.io/badge/reports-in%20your%20language-success)
 [![Check skill](https://github.com/dudwalski/site-mechanic/actions/workflows/check.yml/badge.svg)](https://github.com/dudwalski/site-mechanic/actions/workflows/check.yml)
@@ -17,7 +17,8 @@ It finds real problems across 11 layers and ends every report with a prompt you 
 
 ## What it does
 
-- **Judges whether a page looks deliberate.** Spots templated looks – purple gradients, cream + italic serif, icon-tile cards, "Get started →" on every button, sparkle icons, fade-up on every section – without guessing whether AI made it, and without scores.
+- **Judges whether a page looks deliberate.** Spots templated looks – purple gradients, cream + italic serif, icon-tile cards, a pill above every headline, "Get started →" on every button, sparkle icons, fade-up on every section – without guessing whether AI made it, and without scores.
+- **Works with your brand book.** Attach it (PDF, Figma export, `DESIGN.md`) and the page is checked against your colours, fonts, shapes and voice. No brand book? The skill drafts one from the site for you to approve.
 - **Finds real defects:** accessibility (WCAG 2.2), mobile, performance, passive security, dead code, SEO and AI visibility, plain-language copy, build quality, tech stack, privacy and dark patterns (incl. the proposed EU Digital Fairness Act).
 - **Every finding has evidence** – file and line, selector, measurement or tool output. Zero findings is a valid result.
 - **Ends with a ready implementation prompt:** ordered tasks, where in the code, the exact change and a checkable "done when". Paste it into Claude Code, Cursor or your project chat.
@@ -48,13 +49,13 @@ flowchart TD
 
 | | Layer | Examples |
 |---|---|---|
-| **A** | Visual (AI slop) – the main layer | slop clusters, interchangeability, brand-file conformance, first-impression research |
+| **A** | Visual (AI slop) – the main layer | slop clusters, interchangeability, design craft (hierarchy, first screen, type, states, data), brand-book conformance |
 | **B** | Accessibility | contrast, keyboard, names – axe in a real browser |
 | **C** | Performance | Core Web Vitals, images, fonts, sustainable design (WSG) |
 | **D** | Security | secrets in code, forms over HTTP, headers, vulnerable libraries |
 | **E** | Code economy | unused CSS and JS, duplicated libraries |
 | **F** | SEO and AI visibility | indexing, metadata, AI crawlers |
-| **G** | Copy | fake proof, buzzwords, plain language |
+| **G** | Copy and language | fake proof, buzzwords, plain language, formulaic patterns in English and Polish, chat leftovers, brand voice |
 | **H** | Build quality | states, typography, the main-task path |
 | **I** | Technology | versions and support of libraries, Baseline status |
 | **J** | Privacy, consent and fair design | cookies, 16 dark-pattern checks, persuasion tactics graded by evidence |
@@ -93,6 +94,8 @@ Audit this site: https://your-site.com
 Check whether this landing page works well on phones.
 Improve this page as much as you can.      (Improve mode)
 Quick look before we publish.
+Audit this page against our brand book.    (attach the file)
+Draft a brand file from this site.
 ```
 
 <details>
@@ -121,13 +124,14 @@ Owner decisions – don't implement:
 
 ## Tests
 
-[`evals/`](evals) holds 8 test cases and 37 criteria in skill-creator format (prompts in Polish).
+[`evals/`](evals) holds 18 test cases and 107 criteria in skill-creator format (prompts in Polish).
 
 | Version | With skill | Without skill | Notes |
 |---|---|---|---|
 | 2.3 | 27/27 | 21/27 | 7 cases |
 | 2.4 | 30/30 | 20/30 | stricter criteria |
-| 3.2 | – | – | not run yet |
+| 3.2 | 77/77 | 46/77 | 14 cases; preliminary, not blind-graded |
+| 3.3 | – | – | 18 cases; not run yet |
 
 Internal results: one run per configuration, graded by the author, small test pages. Not evidence of superiority over other tools.
 

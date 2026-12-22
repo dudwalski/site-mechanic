@@ -1,5 +1,7 @@
 # G – Copy
 
+Read together with `G-language.md` (formulaic writing in English and Polish) when the page has running text.
+
 ## G0. Page language
 
 Signal lists below come mostly from English sources. For other languages look for equivalents in meaning, not literal translations. Polish examples: „rewolucyjne rozwiązanie”, „kompleksowa obsługa”, „najwyższa jakość”, „innowacyjne podejście”, „przenieś biznes na wyższy poziom”.
@@ -10,7 +12,7 @@ Impeccable's copy rules (`marketing-buzzword`, `aphoristic-cadence`, `theater-sl
 
 ## G1. Fake or unverified proof
 
-Covers numbers, clients, testimonials, ratings, awards, partnerships, activity counters, fake dashboards and charts, logos implying clients or integrations, portraits and avatars next to testimonials.
+Covers numbers (also round stats without a source: "98%", "10x faster", "4.9/5"), clients, testimonials, ratings, awards, partnerships, activity counters, fake dashboards and charts, logos implying clients or integrations, portraits and avatars next to testimonials.
 
 - **P0 – Confirmed:** you have evidence of fabrication or template – "Acme", "John Doe", "Lorem ipsum" in testimonials, stock photo as a client, counter randomised in JS, logo of a non-existent company, rating with no rating system.
 - **P1 – To confirm:** you can't verify it. Write "unverified – confirm the source", never "fake".
@@ -23,8 +25,8 @@ In Improve mode never replace such content with invented content; mark `[TO FILL
 |---|---|---|
 | Headline that fits any product | "The future of work, reimagined" | Medium |
 | Marketing buzzwords instead of a concrete verb and object | streamline, empower, supercharge, world-class, enterprise-grade, next-generation, cutting-edge | Medium |
-| Repeated aphoristic rhythm and staccato fragments | "X. Without Y." / "It's not a feature. It's a platform." / "No fluff. Just results." (PL: „Bez ściemy. Po prostu działa.”) – in 3+ sections | Medium |
-| Word tics "quiet/quietly" and "real" | "quietly powerful", "the quiet confidence of…", "real results for real teams" (PL: „realne efekty”, „prawdziwe wyniki”) | Low – report only with other G2 signals |
+| Repeated aphoristic rhythm and two-word sentences (details: GL-d, GL-f) | "It's not a feature. It's a platform." / "No fluff. Just results." (PL: „Bez ściemy. Po prostu działa.”) – in 3+ sections | Medium |
+| Word tics "quiet/quietly" and "real" | "quietly powerful", "the quiet confidence of…", "real results for real teams", "built for the real world" (PL: „realne efekty”, „prawdziwe wyniki”) | Low – report only with other G2 signals |
 | Interchangeable feature-card filler | heading + one generic sentence that fits any product | Medium |
 | Labels, eyebrows and hints repeating each other | heading repeats the label above and the menu item; same text 3× in a card (IMP `repeated-container-text`) | Medium |
 | Vague button where a concrete action exists | "Submit", "Learn more" instead of "Book a demo", "Save changes" | Medium |
