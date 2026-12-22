@@ -8,6 +8,7 @@ Write in the user's language, in plain language (`G-copy.md`, G3): direct, most 
 - What was checked: project type (landing / site / platform), code version (repo, branch, commit or archive name), live URLs, pages and paths, views (desktop/mobile, widths), states
 - Tools run, with versions (`check-versions.mjs`: pinned or newer in the same line)
 - Tools not run and why (one line)
+- Brand book: name, version and date / "none – [asked, not supplied]" / draft made from the site
 - Assumptions made without the user's answer (if any)
 - Main-task path (H4): which task, on which views, where you stopped
 - Layer coverage:
@@ -25,6 +26,12 @@ One line per element or cluster, most visible first (max 12): `[ID] what → rem
 ## Visual findings
 | ID | Priority | Class | Pattern (ID) | Evidence | Harm | Remove or fix | Evidence status | Confidence |
 |---|---|---|---|---|---|---|---|---|
+
+## Brand conformance
+(only with a brand book; one row per area that was checked, max 8. Deviations are findings above or below – refer by ID, don't repeat)
+| Area | The book says (page/section) | The site does | Result |
+|---|---|---|---|
+| Logo / Colours / Type / Shape / Imagery / Voice | … | … | conforms / deviates (ID) / book is silent / not checked |
 
 ## Other layers
 | ID | Layer | Priority | Problem | Evidence | Fix | Evidence status | Reference |
@@ -62,7 +69,7 @@ Purpose: the user pastes it into the chat or tool building the project (Claude C
 2. **Concrete:** file and line (or selector, component), the exact change with values (colour with contrast, size, attribute), in the project framework's terms (Astro component, Tailwind class) when known.
 3. **Checkable "Done when"** per task: axe rule gone, `scrollWidth` ≤ 320 at 320 px, contrast ≥ 4.5:1, Impeccable no longer reports rule X, link goes to Y.
 4. **Order:** P0 → P1 → Removals (slop) → P2 → P3. Systemic findings as one task in the shared component or stylesheet.
-5. **Boundaries:** "Don't change" list from "What works – keep" and the brand file. No new libraries, fonts or colours outside the brand file.
+5. **Boundaries:** "Don't change" list from "What works – keep" and the brand file. No new libraries, fonts or colours outside the brand file. With a brand book, quote the needed values (hex, families, radii, voice rules) – the executor may not have it.
 6. **Nothing invented:** no new marketing copy, numbers or testimonials; missing content as `[TO FILL IN: …]` under decisions.
 7. **Length:** max 15 tasks. Gather remaining P3 into one "minor polish" task or omit and say how many.
 8. **Language** as the report. In Improve mode the block contains only what the skill did not implement itself.

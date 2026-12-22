@@ -117,3 +117,29 @@ Zwróć wyłącznie JSON:
 | 6 | C: improve-mode, plain-language-pl; B: dark-patterns-shop, b2b-no-j2 |
 | 7–9 | B: pozostałe 12 |
 | 10 | ocena wszystkich 36 przebiegów (partie po 6) |
+
+---
+
+# Iteracja 4 – site-mechanic 3.3
+
+Zasady, polecenia i kryteria sukcesu jak wyżej. Zmienia się zakres:
+
+| Kod | Co | Przypadki |
+|---|---|---|
+| **A** | skill 3.3 | wszystkie 18 |
+| **B** | bez skilla | 4 nowe |
+| **C** | skill 3.2 (migawka z commita 86feeca) | 4 nowe + tokens-not-brand |
+
+Razem 27 przebiegów. Wyniki B dla starych przypadków bierzemy z iteracji 3.
+
+| # | Przypadek | Co sprawdza | Kryteria | Typ |
+|---|---|---|---|---|
+| 15 | twenty-slop-signs | 20 sygnałów z listy właściciela w jednym widoku, limit 12, prawdziwe informacje zachowane | 8 | nowy |
+| 16 | brandbook-conformance | zgodność z księgą marki: kolory i ich role, fonty, kształt, głos; kontrast mimo marki | 8 | nowy |
+| 17 | language-patterns-pl | wzorce językowe po polsku, pozostałości po czacie, bez orzekania o autorstwie | 7 | nowy |
+| 18 | design-craft-dashboard | hierarchia, główna akcja, wykresy, odstępy, liczby | 6 | nowy |
+| 3 | tokens-not-brand | dodatkowe kryterium: szkic pliku marki nie jest zatwierdzoną marką | 3 (było 2) | regresja |
+
+Razem 107 kryteriów w 18 przypadkach.
+
+**Na co patrzeć:** czy limit 12 wytrzymuje przy 20 sygnałach, czy nowe pliki nie dodają fałszywych ustaleń w `clean-page-no-false-positives` i `plain-language-pl` oraz o ile rośnie koszt względem 3.2.

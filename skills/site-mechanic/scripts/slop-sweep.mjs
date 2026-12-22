@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Slop sweep: searches source files for the code signals of the visual and copy catalogue
-// (references/A-visual.md, G-copy.md) and returns counts with a few locations per signal.
+// (references/A-visual.md, G-copy.md, G-language.md) and returns counts with a few locations per signal.
 // No dependencies. Output is a list of LEADS – confirm each visually before reporting.
 //   node <skill-path>/scripts/slop-sweep.mjs <file|dir> [--max 3] [--json]
 // Exit 0 – done, 2 – bad arguments.
@@ -33,11 +33,12 @@ const SIGNALS = [
   ['T2', 'display serif (Instrument Serif, Fraunces…)', /Instrument[ +]Serif|\bFraunces\b|\bRecoleta\b|Playfair|\bNewsreader\b/],
   ['T3', 'tracked uppercase label / eyebrow / pill', /\btracking-(widest|wider|\[0?\.\d+em\])\b|letter-spacing:\s*0?\.(1[2-9]|[2-9]\d?)\d*em|\beyebrow\b|\bkicker\b/i],
   ['T6', 'one emphasised word in heading', /<h[12][^>]*>[^<]*<(em|i|span)\b[^>]*>[^<]{1,24}<\/(em|i|span)>/i],
-  ['T7', 'arrows on buttons/links, · separators', /→|&rarr;|&#8594;|\s·\s|&middot;/],
+  ['T7', 'arrows on buttons/links', /→|&rarr;|&#8594;/],
+  ['T7-dots', 'middle dots between words', /\S\s*(·|&middot;|•|&bull;)\s*[^\s<]/],
   ['L3', 'one card style everywhere (rounded + shadow)', /\brounded-(2xl|3xl)\b[^"'\n]*\bshadow(-sm|-md|-lg|-xl)?\b|\bshadow(-sm|-md|-lg|-xl)?\b[^"'\n]*\brounded-(2xl|3xl)\b/],
   ['L2', 'icon tile above card heading', /class="[^"]*\bicon\b[^"]*"[^>]*>\s*(<\/(div|span)>|<svg)[\s\S]{0,80}<h[3-4]/i],
   ['L12', 'thin border + wide shadow', /border:\s*1px[^;}]*;[^}]*box-shadow:\s*0\s+\d+px\s+\d{2,}px|box-shadow:\s*0\s+\d+px\s+\d{2,}px[^}]*border:\s*1px/i],
-  ['L5', 'coloured side border on cards', /\bborder-l-(4|8|\[\d+px\])\b|border-left:\s*([3-9]|\d{2})px/i],
+  ['L5', 'coloured border on one side', /\bborder-[lrt]-(4|8|\[\d+px\])(?![\w-])|border-(left|right|top|inline-start|block-start):\s*([3-9]|\d{2})px\s+solid(?!\s+transparent)/i],
   ['L6', '01/02/03 numbering', /["'>]\s*0[1-9]\s*[<."'\/—–-]/],
   ['L7', 'decorative grid background', /background-size:\s*\d+px\s+\d+px|bg-\[size:\d+px_\d+px\]|bg-grid/i],
   ['L9', 'pills everywhere', /\brounded-full\b|border-radius:\s*(9999|999|100)px/i],
@@ -52,7 +53,22 @@ const SIGNALS = [
   ['G-buzz', 'buzzwords', /\b(reimagin\w*|seamless\w*|supercharg\w*|empower\w*|elevate[sd]?|unlock\w*|effortless\w*|next[- ]gen\w*|cutting[- ]edge|game[- ]chang\w*|revolutioni\w*)\b|rewolucyjn\w*|kompleksow\w+ obsług\w*|najwyższ\w+ jakoś\w*|innowacyjn\w*|na wyższy poziom/i],
   ['G1', 'template or unverified proof', /John Doe|Jane Doe|\bAcme\b|Lorem ipsum|\b\d{1,3}[,. ]?\d{3}\+\s*(teams|users|customers|companies|clients|klient\w*|użytkownik\w*|firm\w*)|trusted by|zaufał\w* nam/i],
   ['G-quiet', '"quiet" tic (Low)', /\bquiet(ly)?\b/i],
-  ['G-real', '"real" tic (Low)', /\breal (results|people|teams|impact|work|value|growth)\b|\b(realn\w+|prawdziw\w+) (efekt\w*|wynik\w*|zmian\w*|wartoś\w*)/i],
+  ['G-real', '"real" tic (Low)', /\breal (results|people|teams|impact|work|value|growth|world|change)\b|\b(realn\w+|prawdziw\w+) (efekt\w*|wynik\w*|zmian\w*|wartoś\w*)/i],
+  ['L17', 'decoration text (scroll cue, version badge)', />\s*(scroll( down| to explore)?|przewiń( w dół)?|v\d+\.\d+(\.\d+)?|(now )?in (public )?beta)\s*[↓⌄]?\s*</i],
+  ['G-stats', 'round stats as headline proof – ask for the source', />\s*[+~]?\d[\d.,\s]*(%|x|×|k\+?|m\+?|\+|\/\s*5|\/\s*10)\s*</i],
+  ['GL2', 'leftover from a chat or template', /turn\d+search\d+|oaicite|contentReference\[|utm_source=(chatgpt|openai|copilot|perplexity)|as an ai (language )?model|as of my last (update|training)|i hope this helps|\bcertainly! here|\[(your|insert|company name|twoj\p{L}*|twój|wstaw|nazwa) ?[^\]\n]{0,40}\](?!\()|\b20\d\d-XX|jako model językowy|mam nadzieję, że (to )?pomo|\boto (propozycja|gotow\p{L}+|poprawion\p{L}+) (tekst|wersj|treś)/iu],
+  ['GL-f', 'staccato: runs of 1–3-word sentences', /(?:(?<![\p{L}.])\p{Lu}[\p{L}’'-]*(?: [\p{L}’'-]+){0,2}[.!](?:\s+|(?=<)|$)){3,}/u],
+  ['GL-d', 'negative parallelism', /\bnot (just|only|merely)\b[^.<]{2,60}(,|–|—|\bbut\b)|\b(it|this)[’']?s not [^.<]{2,40}[.,;–—]\s*(it|this)[’']?s\b|nie tylko [^.<]{2,60}(ale|lecz)|\bto nie [^.<]{2,40}[.,–—]\s*to\s/i],
+  ['GL-a/b', 'inflated importance, empty openers', /\btestament to\b|\bpivotal\b|plays an? (crucial|key|vital|pivotal) role|(ever-)?(evolving|changing) (landscape|world)|in today[’']s (fast|digital|modern|competitive)|it[’']s (worth noting|important to note)|odgrywa\p{L}* (kluczow|istotn|ważn)\p{L}* rol|stanowi\p{L}* (fundament|kluczow|doskonał|idealn)|w dzisiejszych czasach|w dzisiejszym świecie|dynamicznie zmieniając|warto (zauważyć|podkreślić|pamiętać|wspomnieć|dodać)|należy (pamiętać|podkreślić)|niezależnie od tego, czy|podsumowując/iu],
+  ['GL-c', 'tail analysis', /,\s+(ensuring|fostering|highlighting|showcasing|underscoring|emphasizing|reflecting|empowering)\b|,\s+(zapewniając|podkreślając|gwarantując|umożliwiając|tworząc|budując)\s|co przekłada się na/i],
+  ['GL-g', 'brochure vocabulary', /\b(delv(e|es|ing)|tapestry|vibrant|nestled|boasts|showcas(e|es|ing)|serves as|stands as)\b|szerok\p{L}+ (wachlarz|gam)|idealne połączenie|odkryj (moc|potencjał|magię)|w (samym )?sercu \p{Lu}|holistyczn/iu],
+];
+
+// Signals that span lines: [ID, label, regex, minimum matches in one file]. Counted per file.
+const BLOCKS = [
+  ['T3-pill', 'pill or label right above the main heading', /<(span|p|div|a|small)\b[^>]*>(?:(?!<h1|<\/?(?:nav|header|ul|main|section)\b)[\s\S]){1,240}<\/\1>\s*<h1\b/gi, 1],
+  ['L1', 'row of icon cards (icon above heading, 3+)', /<(?:svg|img|i|\w*Icon)\b(?:(?!<h[1-6]\b)[\s\S]){0,900}?<h[2-5]\b/g, 3],
+  ['L3-cards', 'everything in a card (6+ card elements)', /class(?:Name)?=["'{`][^"'`]*(?<![\w-])(?:card|tile|panel|box)(?![\w])/gi, 6],
 ];
 
 const files = [];
@@ -63,9 +79,20 @@ const files = [];
   } else if (EXT.has(extname(p).toLowerCase()) && st.size < 2_000_000 && !/\.min\.(js|css)$/.test(p)) files.push(p);
 })(root);
 
-const hits = Object.fromEntries(SIGNALS.map(([id, label]) => [id, { label, count: 0, files: new Set(), examples: [] }]));
+const hits = Object.fromEntries([...SIGNALS, ...BLOCKS].map(([id, label]) => [id, { label, count: 0, files: new Set(), examples: [] }]));
 for (const f of files) {
-  const lines = readFileSync(f, 'utf8').split('\n');
+  const text = readFileSync(f, 'utf8');
+  const lines = text.split('\n');
+  for (const [id, , re, min] of BLOCKS) {
+    const found = [...text.matchAll(re)];
+    if (found.length < min) continue;
+    const h = hits[id];
+    h.count += found.length; h.files.add(f);
+    if (h.examples.length < maxEx) {
+      const n = text.slice(0, found[0].index).split('\n').length;
+      h.examples.push(`${relative(process.cwd(), f) || f}:${n}  ${lines[n - 1].trim().slice(0, 120)}`);
+    }
+  }
   lines.forEach((line, i) => {
     for (const [id, , re] of SIGNALS) {
       if (!re.test(line)) continue;
@@ -84,9 +111,9 @@ const report = {
   note: 'Leads only: confirm each visually and with the removal test; the brand file can make a signal intentional. Single hits rarely matter – look for clusters.',
 };
 if (asJson) { console.log(JSON.stringify(report, null, 2)); process.exit(0); }
-console.log(`Scanned ${report.scanned} files. Signals found: ${found.length}/${SIGNALS.length}\n`);
+console.log(`Scanned ${report.scanned} files. Signals found: ${found.length}/${SIGNALS.length + BLOCKS.length}\n`);
 for (const s of found) {
-  console.log(`${s.id.padEnd(8)} ${s.label} – ${s.count}× in ${s.files} file(s)`);
+  console.log(`${s.id.padEnd(9)} ${s.label} – ${s.count}× in ${s.files} file(s)`);
   for (const e of s.examples) console.log(`         ${e}`);
 }
 console.log(`\nNot found: ${report.notFound.join(', ') || '–'}\n${report.note}`);

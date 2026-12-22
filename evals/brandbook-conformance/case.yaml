@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: brandbook-conformance
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Audyt z księgą marki. Odstępstwa zgłoszone jako „Niezgodne z marką” z dowodem z obu stron, etykiety nad nagłówkami uznane za zamierzone, biały tekst na bursztynie zgłoszony w B mimo kolorów marki, głos marki sprawdzony, naprawa w ramach palety.

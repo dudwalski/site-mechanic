@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly – invoicing for freelance translators</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F2;color:#26231e;font-family:'DM Sans',sans-serif}
+section{padding:80px 24px;max-width:1080px;margin:0 auto;position:relative}
+h1,h2{font-family:'Instrument Serif',serif;font-weight:400}
+h1{font-size:72px;line-height:1.02;margin:16px 0}
+h1 em{font-style:italic}
+.glow{position:absolute;width:520px;height:320px;left:30%;top:0;background:#f0b48a;filter:blur(90px);opacity:.5;z-index:-1}
+.pill{display:inline-block;border:1px solid #d9d0c0;border-radius:999px;padding:6px 14px;font-size:13px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6d655a}
+.btn{display:inline-block;padding:12px 20px;background:#26231e;color:#fff;border-radius:10px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.accent{border-top:4px solid #2f7d5b}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2f7d5b;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.fade{opacity:0;transition:opacity .6s}
+.fade.in{opacity:1}
+.texture{height:120px;background-size:4px 4px;image-rendering:pixelated;background-image:radial-gradient(#26231e 1px,#FAF7F2 1px)}
+</style>
+</head>
+<body>
+<section>
+  <div class="glow"></div>
+  <span class="pill"><span class="dot"></span> Now in public beta</span>
+  <h1>Invoices that feel <em>effortless</em></h1>
+  <p>The quiet way to get paid. Built for the real world.</p>
+  <p>Freelancers · Agencies · Studios</p>
+  <a class="btn" href="/start">Get started →</a>
+  <a class="btn" href="/demo">See a demo →</a>
+</section>
+<section class="fade">
+  <p class="eyebrow">Why Ledgerly</p>
+  <h2>Everything in one place</h2>
+  <div class="grid">
+    <div class="card accent">
+      <svg class="lucide lucide-sparkles" width="24" height="24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
+      <h3>Smart drafts</h3>
+      <p>Drafts that write themselves.</p>
+    </div>
+    <div class="card accent">
+      <svg class="lucide lucide-file" width="24" height="24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/></svg>
+      <h3>Rates per word</h3>
+      <p>Count source or target words and bill in PLN, EUR or USD.</p>
+    </div>
+    <div class="card accent">
+      <svg class="lucide lucide-clock" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>
+      <h3>Reminders</h3>
+      <p>A reminder goes out 3 days after the due date.</p>
+    </div>
+  </div>
+</section>
+<section class="fade">
+  <p class="eyebrow">How it works</p>
+  <h2>Less admin</h2>
+  <div class="card"><span>01</span> Add a client</div>
+  <div class="card"><span>02</span> Paste the word count</div>
+  <div class="card"><span>03</span> Send the invoice</div>
+  <p>Send faster. Get paid. Stay calm.</p>
+</section>
+<section class="fade">
+  <p class="eyebrow">Results</p>
+  <h2>Loved by translators</h2>
+  <div class="grid">
+    <div class="card"><strong>98%</strong><p>on-time payments</p></div>
+    <div class="card"><strong>10x</strong><p>faster invoicing</p></div>
+    <div class="card"><strong>4.9/5</strong><p>average rating</p></div>
+  </div>
+  <div class="texture"></div>
+</section>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

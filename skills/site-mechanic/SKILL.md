@@ -4,7 +4,7 @@ description: Audits and improves existing websites, mockups, screenshots and fro
 license: MIT – see LICENSE (includes third-party licenses)
 compatibility: Full audit needs a shell with Node.js 22.22.2+ or 24.15+ and npm registry access; optional Chrome/Chromium (mobile-check, axe-browser) and Python 3 (pip-audit). Without a shell it works on screenshots and code pasted into the chat, with narrower layer coverage.
 metadata:
-  version: "3.2"
+  version: "3.3"
   author: Michał Dudwał
   language: en (reports in the user's language)
 ---
@@ -13,7 +13,7 @@ metadata:
 
 Goal: the site looks deliberate and fitted to its subject, and real defects are gone. Default flow: the user gives a project (landing page, site or platform) → analyse layers A–K → report what is wrong and how to fix it, ending with an implementation prompt the user pastes into the chat or tool building the project.
 
-Knowledge date in these files: 20.11.2026. Dated facts are listed in `references/sources.md`; read it only if more than 6 months have passed or a finding rests on a fast-changing fact.
+Knowledge date in these files: 20.11.2026 (design craft, brand and language files: 22.12.2026). Dated facts are listed in `references/sources.md`; read it only if more than 6 months have passed or a finding rests on a fast-changing fact.
 
 ## Modes
 
@@ -47,14 +47,18 @@ Unclear mode → ask in step 0. Improve always starts with an audit (or, given a
 |---|---|
 | `references/tools.md` | before running any command; when there is no network or Node |
 | `references/A-visual.md` | always (main layer; includes the reference design principles, A5) |
+| `references/design-craft.md` | full Audit, after A-visual; Improve before the plan; not in Quick |
+| `references/brand.md` | when there is a brand file, the user wants one, or Improve → Direction |
+| `references/G-language.md` | layer G in scope and the page has running text |
 | `references/B-accessibility.md`, `C-performance.md`, `D-security.md`, `E-code-economy.md`, `F-visibility.md`, `G-copy.md`, `H-quality.md`, `I-technology.md`, `J-privacy.md`, `K-mobile.md` | only layers in scope |
 | `references/improve.md` | Improve mode only, before the plan |
 | `references/sources.md` | only for source review, version-line updates or a fast-changing fact |
 | `assets/report-template.md` | before writing the report |
-| `assets/DESIGN-template.md` | when the user wants to create a brand file |
+| `assets/DESIGN-template.md` | when creating a brand file or writing down a PDF brand book |
 | `scripts/check-versions.mjs` | start of every audit: which tool versions to use |
 | `scripts/axe-browser.mjs` / `axe-scan.mjs` | accessibility in a real browser / static fallback without a browser |
 | `scripts/mobile-check.mjs` | layer K in Chrome with phone emulation, plus screenshots |
+| `scripts/brand-check.mjs` | colours and fonts in code vs the brand file; `--extract` lists them for a draft |
 | `scripts/slop-sweep.mjs` | step 2: search source for every visual and copy catalogue signal (no dependencies) |
 
 Layers: **A** visual (AI slop, main) · **B** accessibility · **C** performance and sustainability · **D** security · **E** code economy · **F** SEO, GEO, AEO · **G** copy · **H** build quality · **I** technology · **J** privacy, consent and fair design · **K** mobile first. All by default; only those named if the user narrows scope.
@@ -62,15 +66,15 @@ Layers: **A** visual (AI slop, main) · **B** accessibility · **C** performance
 ## Step 0 – Scope, inputs, consent (always first)
 
 1. **Inventory inputs** for "Scope": rendered page (URL, screenshots), source, HTTP headers, robots.txt/sitemap/structured data, brand file, PageSpeed/Lighthouse report, Search Console data, HAR.
-2. **Read the brand file** if any (A0). If the only brand source is tokens in code, ask whether they are the brand identity.
+2. **Brand book:** read it if supplied or found in the project (`brand.md`). None → ask for it in the point 5 batch: attach / none / draft one from the site. If the only brand source is tokens in code, ask whether they are the brand identity (A0).
 3. **Check the environment**: shell, Node version, network access to the site, Chrome/Chromium. Run `check-versions.mjs`. No network or mobile view → ask for substitutes now (`tools.md`, T1; `K-mobile.md`, K0).
 4. **Set scope by project type** – each view on desktop (~1440 px) and phone (390 px; 320 px for layout):
    - **Landing** – whole page, all sections and form states.
    - **Site** – home, main landing/offer, a typical product or service page, a form page, 404.
    - **Platform** (web app, shop, dashboard) – entry and sign-up/login, the main task end to end, one list and one detail view, settings, empty/error/loading states. With a repo: shared components and styles – put systemic findings there.
    Repeated findings across views are reported once, as systemic.
-5. **Ask in one batch** – max 3 questions with options, only what you cannot determine: mode, page set, whether code tokens are the brand, phone screenshots (no mobile view), consents (public scan, untested tools, where Improve may write).
-6. **Unattended:** mode from the request, pages from point 4, code tokens unconfirmed, no public scans, no untested tools. State these assumptions at the top of the report.
+5. **Ask in one batch** – max 3 questions with options, only what you cannot determine: mode, page set, brand book (or whether code tokens are the brand), phone screenshots (no mobile view), consents (public scan, untested tools, where Improve may write).
+6. **Unattended:** mode from the request, pages from point 4, no brand book, code tokens unconfirmed, no public scans, no untested tools. State these assumptions at the top of the report.
 
 No screenshots, code or site access → ask for them; do not start.
 
@@ -78,7 +82,7 @@ No screenshots, code or site access → ask for them; do not start.
 
 **Step 1 – Automated checks** (if you can run commands; `tools.md`). Tool output is a lead: confirm each in the material, drop false alarms (especially what the brand file allows), group repeats. A tool fails → note it in "Scope" and continue manually.
 
-**Step 2 – Visual layer (the main layer – give it the most attention).** With source code, start with the **slop sweep**: `node <skill-path>/scripts/slop-sweep.mjs <dir>` – hits are leads for the catalogue, not findings; without code, go through the A3 tables on screenshots. Then the **design thesis**: one sentence on what the main view is for and what in it is specific to this product. No answer in the material → finding for the verdict (interchangeability); material too partial to judge → "Unknowns". Then `A-visual.md`: clusters first, then single signals – does the page open with something specific to this product or a layout that fits any product? Finally the A5 control questions; a "no" is a lead to confirm in the right layer, not a finding of its own. Remove ornaments, keep conventions: the goal is a simpler page, not an unusual one (A6).
+**Step 2 – Visual layer (the main layer – give it the most attention).** With source code, start with the **slop sweep**: `node <skill-path>/scripts/slop-sweep.mjs <dir>` – hits are leads for the catalogue, not findings; without code, go through the A3 tables on screenshots. Then the **design thesis**: one sentence on what the main view is for and what in it is specific to this product. No answer in the material → finding for the verdict (interchangeability); material too partial to judge → "Unknowns". Then `A-visual.md`: clusters first, then single signals – does the page open with something specific to this product or a layout that fits any product? Then the craft checks (`design-craft.md`: swap, squint and greyscale tests, first screen, type, states) and the A5 control questions; a "no" is a lead to confirm in the right layer, not a finding of its own. With a brand book, run the conformance check (`brand.md`, BR3). Remove ornaments, keep conventions: the goal is a simpler page, not an unusual one (A6).
 
 **Step 3 – Other layers.** Go through the in-scope layer files. If the site has a main action, walk the main-task path (`H-quality.md`, H4) on desktop, phone and keyboard. Report each problem **once**, in its owning layer; elsewhere only refer to it:
 
@@ -92,6 +96,8 @@ No screenshots, code or site access → ask for them; do not start.
 | Outdated library with a known vulnerability | D (A03) | I |
 | Redundant or duplicated library | E | C, I |
 | Cookie banner obscuring focus | B (2.4.11) | J |
+| Formulaic or empty wording | G (`G-language.md`) | A – interchangeability |
+| Brand voice broken | G, class Off-brand | A |
 | Fake scarcity, fake urgency, fake notifications | J2 | G1 only if the number is claimed as fact |
 | Hard cancellation or refusal, hidden price or renewal terms | J2 | H4 (main-task path) |
 | Persuasion tactic used dishonestly (decoy plan, identity shaming, fake progress) | J3 → the row it names | – |
