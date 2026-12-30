@@ -17,6 +17,7 @@ WSG references: 2.6 "Avoid being manipulative or deceptive", 2.12 "Avoid unwante
 | Excess third-party services | several analytics or trackers doing the same (link to C and I) | code, network | P2 |
 | Forms collecting more than needed | required fields without visible reason (phone for a newsletter) | page | P2 |
 | Privacy information reachable | privacy-policy link visible at forms and in the footer; document exists and is readable | page | P2 |
+| Company details missing (Polish businesses, B2B too) | look across the whole site, not only the footer. Any online seller: name, address, e-mail, NIP. **Sp. z o.o.** also: registry court, KRS number, share capital; **S.A., S.K.A.** also paid-up capital; P.S.A.: share capital (*kapitał akcyjny*). Never ask a sole trader or partnership (s.c., sp.j., sp.k.) for capital. Name what is missing; the owner supplies it | all pages with contact or legal text; some not seen → "Unknowns" | P2 – risk for legal review |
 
 ## J2. Fair design (B2C sites selling to EU consumers)
 

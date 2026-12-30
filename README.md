@@ -6,7 +6,7 @@
 It finds real problems across 11 layers and ends every report with a prompt you paste into the chat or tool that builds the site.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-3.3-informational)
+![Version](https://img.shields.io/badge/version-3.4-informational)
 ![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-8A2BE2)
 ![Reports](https://img.shields.io/badge/reports-in%20your%20language-success)
 [![Check skill](https://github.com/dudwalski/site-mechanic/actions/workflows/check.yml/badge.svg)](https://github.com/dudwalski/site-mechanic/actions/workflows/check.yml)
@@ -58,7 +58,7 @@ flowchart TD
 | **G** | Copy and language | fake proof, buzzwords, plain language, formulaic patterns in English and Polish, chat leftovers, brand voice |
 | **H** | Build quality | states, typography, the main-task path |
 | **I** | Technology | versions and support of libraries, Baseline status |
-| **J** | Privacy, consent and fair design | cookies, 16 dark-pattern checks, persuasion tactics graded by evidence |
+| **J** | Privacy, consent and fair design | cookies, company details (Polish law), 16 dark-pattern checks, persuasion tactics graded by evidence |
 | **K** | Mobile first | horizontal scroll, zoom, touch targets, content hidden on phones |
 
 ## Install
@@ -124,16 +124,17 @@ Owner decisions – don't implement:
 
 ## Tests
 
-[`evals/`](evals) holds 19 test cases and 117 criteria in skill-creator format (prompts in Polish).
+[`evals/`](evals) holds 20 test cases and 128 criteria in skill-creator format (prompts in Polish).
 
 | Version | With skill | Without skill | Notes |
 |---|---|---|---|
 | 2.3 | 27/27 | 21/27 | 7 cases |
 | 2.4 | 30/30 | 20/30 | stricter criteria |
 | 3.2 | 77/77 | 46/77 | 14 cases; preliminary, not blind-graded |
-| 3.3 | – | – | 18 cases; not run yet |
+| 3.3 | – | – | full set not run; new 3.4 case: 9/11 in each of 3 runs |
+| 3.4 | 11/11 | – | new case only, 2 runs, blind-graded; full set not run |
 
-Internal results: one run per configuration, graded by the author, small test pages. Not evidence of superiority over other tools.
+Internal results: one run per configuration and graded by the author unless noted, small test pages. Not evidence of superiority over other tools.
 
 ## License
 

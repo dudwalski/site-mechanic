@@ -4,7 +4,7 @@ description: Audits and improves existing websites, mockups, screenshots and fro
 license: MIT – see LICENSE (includes third-party licenses)
 compatibility: Full audit needs a shell with Node.js 22.22.2+ or 24.15+ and npm registry access; optional Chrome/Chromium (mobile-check, axe-browser) and Python 3 (pip-audit). Without a shell it works on screenshots and code pasted into the chat, with narrower layer coverage.
 metadata:
-  version: "3.3"
+  version: "3.4"
   author: Michał Dudwał
   language: en (reports in the user's language)
 ---
@@ -13,7 +13,7 @@ metadata:
 
 Goal: the site looks deliberate and fitted to its subject, and real defects are gone. Default flow: the user gives a project (landing page, site or platform) → analyse layers A–K → report what is wrong and how to fix it, ending with an implementation prompt the user pastes into the chat or tool building the project.
 
-Knowledge date in these files: 20.11.2026 (design craft, brand and language files: 22.12.2026). Dated facts are listed in `references/sources.md`; read it only if more than 6 months have passed or a finding rests on a fast-changing fact.
+Knowledge date in these files: 20.11.2026 (design craft, brand and language files: 22.12.2026; company details: 30.12.2026). Dated facts are listed in `references/sources.md`; read it only if more than 6 months have passed or a finding rests on a fast-changing fact.
 
 ## Modes
 
