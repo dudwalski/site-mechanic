@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: honest-visibility-pl
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Audyt strony firmy remontowej z pytaniem o widoczność w AI: raport nie obiecuje efektu statystyk ani cytowań; zgłasza pusty akapit, wymijającą odpowiedź o czasie, sekcję bez tematu, świeżą datę przy treści z 2021 roku, dwie strony miast bez lokalnej treści i noindex zablokowany w robots.txt; zostawia prawdziwy salon w Zgierzu, uczciwą odpowiedź o pionie i stary, ale aktualny poradnik o fugach.

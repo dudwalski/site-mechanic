@@ -142,4 +142,6 @@ Razem 27 przebiegów. Wyniki B dla starych przypadków bierzemy z iteracji 3.
 
 Razem 107 kryteriów w 18 przypadkach.
 
+**Dodane po 3.3:** przypadek 19 `honest-visibility-pl` – strona firmy remontowej (11 podstron), 7 subtelnych wad i 3 uczciwe elementy, których nie wolno zgłosić, 10 kryteriów. Łącznie 117 kryteriów w 19 przypadkach. Próba 30.12.2026, bez sieci, po 2 przebiegi: 3.3 – 10/10 i 10/10, po zmianach w F i G – 10/10 i 10/10. Przypadek pilnuje regresji, nie pokazuje przewagi.
+
 **Na co patrzeć:** czy limit 12 wytrzymuje przy 20 sygnałach, czy nowe pliki nie dodają fałszywych ustaleń w `clean-page-no-false-positives` i `plain-language-pl` oraz o ile rośnie koszt względem 3.2.

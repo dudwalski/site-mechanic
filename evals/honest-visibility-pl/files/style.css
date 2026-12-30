@@ -1,0 +1,12 @@
+body{margin:0;font:17px/1.6 "Segoe UI",Arial,sans-serif;color:#24302e;background:#fff}
+main,.top,footer{max-width:46rem;margin:0 auto;padding:1rem 1.25rem}
+.top{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:baseline;border-bottom:1px solid #cfd8d5}
+.logo{font-weight:700;color:#24302e;text-decoration:none}
+nav a{display:inline-block;padding:.6rem .5rem;color:#1c5a50}
+a{color:#1c5a50}
+h1{font-size:1.9rem;line-height:1.2}h2{font-size:1.3rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #cfd8d5}
+.uwaga{color:#9aa5a2;font-size:.9rem}
+input,textarea{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.6rem;margin:.25rem 0 1rem;border:1px solid #6b7a76}
+button{font:inherit;padding:.7rem 1.2rem;background:#1c5a50;color:#fff;border:0}
+footer{border-top:1px solid #cfd8d5;margin-top:3rem;font-size:.95rem}
