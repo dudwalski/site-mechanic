@@ -34,6 +34,7 @@ Checked: **source** = primary document or tool data; **secondary** = consistent 
 | Google: Search Console AI toggle (3.06.2026, UK first) and shared AI-training robots.txt token (announced 30.10.2026, planned 2027, IETF AIPREF) | F3 | 20.11.2026, source (blog.google) + secondary | developers.google.com/search, blog.google | months |
 | Vercel measurement: AI crawlers did not run JS (12.2024) | F2 | memory (date given in skill) | Vercel blog, newer data | months |
 | GEO study (Aggarwal et al., KDD 2024): up to ~40% visibility | F1 | memory | arXiv / KDD 2024 | fixed |
+| Tests of GEO wording: C-SEO Bench (Moderate; English only), LIVE-GEO (Weak–Moderate; preprint, fictional brands), "What Gets Cited" (Moderate; simulated, two sources, model-written reviews) | F1 | 30.12.2026, source (abstracts and excerpts) | arXiv 2506.11097, 2611.01126, 2605.25517 | months |
 | Mobile-first indexing; Mobile-Friendly Test and Mobile Usability report retired 1.12.2023; intrusive interstitials guidance | K0, K1 | 20.11.2026, source + secondary | developers.google.com/search | months–years |
 | Apple HIG 44×44 pt, Material 48×48 dp; iOS auto-zoom on inputs below 16 px | K1 | 20.11.2026, secondary | Apple HIG, m3.material.io, iPhone test | years |
 | Catalogue A sources: ANT (`frontend-design` text), MT (ARTICLE.md), UNS (data 2020–2026), APL | A1 | 19–20.11.2026, source (repos) | source repos | months |

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /wyslij
+Disallow: /oferta-archiwum/
+
+Sitemap: https://kowalik-lazienki.pl/sitemap.xml

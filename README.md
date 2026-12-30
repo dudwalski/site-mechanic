@@ -124,7 +124,7 @@ Owner decisions – don't implement:
 
 ## Tests
 
-[`evals/`](evals) holds 18 test cases and 107 criteria in skill-creator format (prompts in Polish).
+[`evals/`](evals) holds 19 test cases and 117 criteria in skill-creator format (prompts in Polish).
 
 | Version | With skill | Without skill | Notes |
 |---|---|---|---|
